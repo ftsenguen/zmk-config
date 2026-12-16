@@ -104,14 +104,14 @@
                         bindings = <&kp>, <&kp>;
                 };
 
-                // Shift on space. balanced (was hold-preferred) so rolling
-                // off space into the next word ("the cat") doesn't produce
-                // "theCat". quick-tap kept short so tap-space-then-hold-shift
-                // at the start of a sentence still shifts.
+                // Shift on space. hold-preferred: any key pressed while space
+                // is down gets shifted, even if space is released first.
+                // quick-tap kept short so tap-space-then-hold-shift at the
+                // start of a sentence still shifts.
                 thumb_shift: thumb_shift {
                         compatible = "zmk,behavior-hold-tap";
                         #binding-cells = <2>;
-                        flavor = "balanced";
+                        flavor = "hold-preferred";
                         tapping-term-ms = <200>;
                         quick-tap-ms = <50>;
                         bindings = <&kp>, <&kp>;
