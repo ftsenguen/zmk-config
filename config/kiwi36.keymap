@@ -128,9 +128,14 @@
                 };
 
                 system_layer {
+// Hold LWR + RSE. Bluetooth profiles 0-3 sit on the right outer keys; PRV/NXT cycle through all 5.
+// -----------------------------------------------------------------------------------------
+// |      |     |  F7 |  F8 |  F9 |   | F10 | F11 | F12 | BT 0 | BT 1 |
+// |      |     |  F4 |  F5 |  F6 |   | INS | HOM | PGU | BT 2 | BT 3 |
+// | MOUSE| UNLK|  F1 |  F2 |  F3 |   | DEL | END | PGD | BT < | BT > |
                         bindings = <
-   &none        &none              &kp F7     &kp F8  &kp F9      &kp F10  &kp F11  &kp F12    &none      &none
-   &none        &none              &kp F4     &kp F5  &kp F6      &kp INS  &kp HOME &kp PG_UP  &none      &none
+   &none        &none              &kp F7     &kp F8  &kp F9      &kp F10  &kp F11  &kp F12    &bt BT_SEL 0 &bt BT_SEL 1
+   &none        &none              &kp F4     &kp F5  &kp F6      &kp INS  &kp HOME &kp PG_UP  &bt BT_SEL 2 &bt BT_SEL 3
    &mo 4        &studio_unlock     &kp F1     &kp F2  &kp F3      &kp DEL  &kp END  &kp PG_DN  &bt BT_PRV &bt BT_NXT
                 &trans             &trans     &trans  &trans      &trans   &trans
                         >;
